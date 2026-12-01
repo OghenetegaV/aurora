@@ -1,26 +1,185 @@
 @import "tailwindcss";
 
+/*
+ * Aurora Birth — design tokens
+ * Warm ivory canvas, deep plum ink, clinical teal accent, soft aurora glows.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --canvas: #fbf9f6;
+  --surface: #ffffff;
+  --sand: #f4f0ea;
+  --line: rgba(36, 20, 58, 0.09);
+
+  --ink: #1a1226;
+  --ink-soft: #565066;
+  --ink-mute: #8b8597;
+
+  --plum: #3d1683;
+  --plum-mid: #5b2bb5;
+  --plum-deep: #170b2b;
+  --plum-tint: #f0eafa;
+
+  --teal: #0d8f80;
+  --teal-bright: #2dd4bf;
+  --teal-tint: #dcf4ef;
+
+  --rose: #f4a6c0;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-sand: var(--sand);
+  --color-line: var(--line);
+
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-mute: var(--ink-mute);
+
+  --color-plum: var(--plum);
+  --color-plum-mid: var(--plum-mid);
+  --color-plum-deep: var(--plum-deep);
+  --color-plum-tint: var(--plum-tint);
+
+  --color-teal: var(--teal);
+  --color-teal-bright: var(--teal-bright);
+  --color-teal-tint: var(--teal-tint);
+
+  --color-rose: var(--rose);
+
+  --font-sans: var(--font-sans);
+  --font-heading: var(--font-heading);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--canvas);
+  scroll-padding-top: 6rem;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--canvas);
+  color: var(--ink);
+}
+
+::selection {
+  background: var(--teal-tint);
+  color: var(--plum-deep);
+}
+
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+.font-heading {
+  font-family: var(--font-heading), var(--font-sans), sans-serif;
+}
+
+:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ---------- Decorative utilities ---------- */
+
+.text-gradient {
+  background: linear-gradient(100deg, var(--plum) 10%, var(--plum-mid) 45%, var(--teal) 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dot-grid {
+  background-image: radial-gradient(rgba(36, 20, 58, 0.12) 1px, transparent 1px);
+  background-size: 24px 24px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 20%, transparent 75%);
+}
+
+.aurora-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(64px);
+  pointer-events: none;
+}
+
+@utility card-shadow {
+  box-shadow:
+    0 1px 2px rgba(23, 11, 43, 0.04),
+    0 12px 32px -12px rgba(23, 11, 43, 0.14);
+}
+
+@utility float-shadow {
+  box-shadow:
+    0 2px 4px rgba(23, 11, 43, 0.04),
+    0 24px 48px -16px rgba(23, 11, 43, 0.22);
+}
+
+@keyframes trace {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+.animate-trace {
+  stroke-dasharray: 1;
+  animation: trace 2.8s ease-in-out infinite alternate;
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.animate-bob {
+  animation: bob 6s ease-in-out infinite;
+}
+.animate-bob-delayed {
+  animation: bob 7s ease-in-out 1.2s infinite;
+}
+
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(24px, -18px) scale(1.06); }
+}
+.animate-drift {
+  animation: drift 16s ease-in-out infinite;
+}
+
+@keyframes dash {
+  to { stroke-dashoffset: -24; }
+}
+.animate-dash {
+  animation: dash 1.2s linear infinite;
+}
+
+.scrollbar-none::-webkit-scrollbar { display: none; }
+.scrollbar-none { scrollbar-width: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-trace,
+  .animate-bob,
+  .animate-bob-delayed,
+  .animate-drift,
+  .animate-dash {
+    animation: none;
+  }
+  .animate-trace { stroke-dashoffset: 0; }
+}
+
+/* ---------- Logo marquee ---------- */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee 40s linear infinite;
+}
+.marquee:hover .animate-marquee {
+  animation-play-state: paused;
+}
+.marquee-fade {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee { animation: none; }
 }
