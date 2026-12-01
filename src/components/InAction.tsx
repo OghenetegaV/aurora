@@ -1,6 +1,6 @@
 import Image from "next/image";
+import { Trophy } from "lucide-react";
 import { photos, type Photo } from "@/content/photos";
-import trophy from "@/assets/aurora/neo-trophy.png";
 import { CountUp } from "./ui/CountUp";
 import { Reveal } from "./ui/Reveal";
 
@@ -69,17 +69,11 @@ export function InAction() {
 
             <div className="relative flex flex-col justify-center p-8 sm:p-12">
               <div className="flex items-start justify-between gap-6">
-                <div className="relative shrink-0">
-                  <div aria-hidden className="aurora-blob left-1/2 top-1/2 h-24 w-24 -translate-x-1/2 -translate-y-1/2 bg-[#f6c453]/35" />
-                  <Image
-                    src={trophy}
-                    alt="Aurora Birth's 2nd place trophy from the Nigeria Engineering Olympiad 2026"
-                    sizes="80px"
-                    className="relative h-32 w-auto drop-shadow-[0_12px_18px_rgba(0,0,0,0.45)] sm:h-36"
-                  />
-                </div>
+                <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#f6c453] text-plum-deep shadow-[0_10px_30px_-8px_rgba(246,196,83,0.6)]">
+                  <Trophy size={26} strokeWidth={1.75} />
+                </span>
                 {/* Mobile & tablet: pitch photo sits beside the trophy */}
-                <PitchInset className="relative mt-4 w-[62%] max-w-[260px] rotate-[2deg] lg:hidden" />
+                <PitchInset className="relative -mt-2 w-[58%] max-w-[260px] rotate-[2deg] lg:hidden" />
               </div>
               <p className="mt-6 text-sm font-semibold uppercase tracking-[0.14em] text-[#f6c453]">
                 First Runner-Up
