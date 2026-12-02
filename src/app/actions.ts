@@ -13,6 +13,11 @@ export type FormState = {
   values?: Record<string, string>;
 };
 
+// Shown when storage can't be written (e.g. on a read-only serverless host
+// before a database is connected), instead of an error page.
+const UNAVAILABLE =
+  "Sorry, we can't save posts right now. Please try again later or email us at contact@aurorabirth.com.";
+
 // ---- Light abuse protection: per-IP rate limit + honeypot field ----
 const WINDOW_MS = 10 * 60 * 1000;
 const MAX_PER_WINDOW = 5;
@@ -55,7 +60,12 @@ export async function postComment(_prev: FormState, formData: FormData): Promise
     return { status: "error", message: "You've posted a few times in a row. Please try again in a little while.", values };
   }
 
-  await addComment({ postSlug: slug, name, body });
+  try {
+    await addComment({ postSlug: slug, name, body });
+  } catch (err) {
+    console.error("Could not save comment", err);
+    return { status: "error", message: UNAVAILABLE, values };
+  }
   revalidatePath(`/blog/${slug}`);
   revalidatePath("/blog");
   return { status: "success", message: "Thank you for joining the conversation!", values: { name } };
@@ -86,7 +96,12 @@ export async function shareStory(_prev: FormState, formData: FormData): Promise<
     return { status: "error", message: "You've shared a few times in a row. Please try again in a little while.", values };
   }
 
-  await addStory({ name, location: location || undefined, topic, title, body });
+  try {
+    await addStory({ name, location: location || undefined, topic, title, body });
+  } catch (err) {
+    console.error("Could not save story", err);
+    return { status: "error", message: UNAVAILABLE, values };
+  }
   revalidatePath("/community");
   revalidatePath("/");
   return { status: "success", message: "Thank you for sharing your story with us." };
